@@ -17,12 +17,25 @@ Tool could load previous state from the output file for tracking how long a serv
 # Configuration
 
 * Service definition list (1+)
-  * Service name
-  * Service description (optional)
-  * Service tags (optional, could be used for grouping on web page)
-  * Service check list (1+)
-    * Service check type
-    * Service check config
-  * Service host list (1+)
+  * Name
+  * Description (optional)
+  * Tag list (optional, could be used for grouping on web page)
+  * Check list (1+)
+    * Name
+    * Type (TCP, HTTP, etc)
+    * Type specific config
+  * Host list (1+)
+
+For a particular service, each configured check will be performed on each configured host.
 
 # Output
+
+The output will assume the consumer has no knowledge of the input configuration.
+
+* Service list
+  * Name
+  * Description
+  * Tag list
+  * Overall status: up, down, partial
+  * Host list
+    * Failing check name list
